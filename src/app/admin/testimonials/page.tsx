@@ -1,0 +1,3 @@
+import { testimonials } from '@/lib/data';
+import { ContentTable } from '@/components/admin/content-table';
+export default function TestimonialsAdmin() { return <ContentTable title="Testimonials" description="Manage kind words from clients and collaborators." addHref="#" addLabel="Add testimonial"><div className="divide-y divide-white/7">{testimonials.map((item) => <div key={item.name} className="p-5"><p className="max-w-2xl text-sm leading-6 text-white/75">“{item.quote}”</p><p className="mt-3 text-xs text-accent-300">{item.name} <span className="text-white/30">· {item.role}</span></p></div>)}</div></ContentTable>; }

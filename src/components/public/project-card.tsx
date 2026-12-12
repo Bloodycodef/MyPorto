@@ -1,0 +1,8 @@
+import Link from 'next/link';
+import type { projects } from '@/lib/data';
+
+type Project = (typeof projects)[number];
+const gradients = ['from-[#8a8176] via-[#c8b79b] to-[#2c333a]', 'from-[#341d27] via-[#d75b43] to-[#f7ad58]', 'from-[#162b48] via-[#38a3d7] to-[#b9e7f6]', 'from-[#182b44] via-[#315d91] to-[#a9c7de]'];
+export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
+  return <Link href={`/projects/${project.id}`} className="group block"><div className={`relative aspect-[1.42] overflow-hidden rounded-[3px] bg-gradient-to-br ${gradients[index % gradients.length]} shadow-card`}><div className="absolute inset-0 opacity-30 mix-blend-overlay" style={{ backgroundImage: 'radial-gradient(circle at 20% 20%, white 0 1px, transparent 1px), radial-gradient(circle at 70% 60%, black 0 1px, transparent 1px)', backgroundSize: '22px 22px' }} /><div className="absolute inset-0 bg-black/10 transition duration-500 group-hover:bg-transparent" /><div className="absolute bottom-5 left-5 font-mono text-[10px] uppercase tracking-[.25em] text-white/70">{project.category}</div><span className="absolute right-5 top-5 grid size-10 translate-y-2 place-items-center rounded-full border border-white/25 bg-black/10 text-white opacity-0 backdrop-blur transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">↗</span></div><div className="mt-4 flex items-start justify-between gap-4"><div><h3 className="text-lg font-semibold text-white transition group-hover:text-accent-300">{project.title}</h3><p className="mt-1 text-sm text-white/45">{project.description}</p></div><span className="font-mono text-[10px] text-white/30">{project.year}</span></div></Link>;
+}
