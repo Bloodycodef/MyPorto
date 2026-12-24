@@ -13,6 +13,7 @@ export const profile = {
 };
 
 export const projects = [
+  { id: "nusantara-rent", title: "NusantaraRent", category: "Web Design & Dev", year: "2026", description: "A motorbike and car rental website for Yogyakarta, with a fleet catalog and online booking.", summary: "A rental site for motorbikes and cars in Yogyakarta. Visitors browse the fleet catalog filtered by motor or mobil, read the rental terms and pickup procedure, and send a booking through the online form.", image: "", url: "https://rentalmotorr.vercel.app/", tags: ["Next.js", "Tailwind CSS", "Vercel"], featured: true },
   { id: "finance-app", title: "FinTrack Mobile App", category: "UX/UI Design", year: "2024", description: "A personal finance app that makes managing money feel effortless.", image: "/images/finance.jpg", tags: ["Figma", "Prototyping", "User Research"], featured: true },
   { id: "studio-brand", title: "Vanta Studio Branding", category: "Brand Identity", year: "2023", description: "A bold identity system for a new generation of creative studios.", image: "/images/vanta.jpg", tags: ["Brand Strategy", "Art Direction", "Motion"], featured: true },
   { id: "lumina-web", title: "Lumina Marketing Site", category: "Web Design & Dev", year: "2023", description: "A high-converting marketing site for an AI startup.", image: "/images/lumina.jpg", tags: ["Next.js", "GSAP", "Webflow"], featured: true },
