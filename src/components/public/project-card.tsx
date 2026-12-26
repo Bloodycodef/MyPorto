@@ -1,8 +1,57 @@
 import Link from 'next/link';
+import fs from 'node:fs';
+import path from 'node:path';
 import type { projects } from '@/lib/data';
+import { LivePreview } from '@/components/public/live-preview';
 
 type Project = (typeof projects)[number];
-const gradients = ['from-[#8a8176] via-[#c8b79b] to-[#2c333a]', 'from-[#341d27] via-[#d75b43] to-[#f7ad58]', 'from-[#162b48] via-[#38a3d7] to-[#b9e7f6]', 'from-[#182b44] via-[#315d91] to-[#a9c7de]'];
+const gradients = [
+  'from-[#112730] via-[#154549] to-[#2ea885]',
+  'from-[#261a24] via-[#6e3531] to-[#c47a44]',
+];
+
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
-  return <Link href={`/projects/${project.id}`} className="group block"><div className={`relative aspect-[1.42] overflow-hidden rounded-[3px] bg-gradient-to-br ${gradients[index % gradients.length]} shadow-card`}><div className="absolute inset-0 opacity-30 mix-blend-overlay" style={{ backgroundImage: 'radial-gradient(circle at 20% 20%, white 0 1px, transparent 1px), radial-gradient(circle at 70% 60%, black 0 1px, transparent 1px)', backgroundSize: '22px 22px' }} /><div className="absolute inset-0 bg-black/10 transition duration-500 group-hover:bg-transparent" /><div className="absolute bottom-5 left-5 font-mono text-[10px] uppercase tracking-[.25em] text-white/70">{project.category}</div><span className="absolute right-5 top-5 grid size-10 translate-y-2 place-items-center rounded-full border border-white/25 bg-black/10 text-white opacity-0 backdrop-blur transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">↗</span></div><div className="mt-4 flex items-start justify-between gap-4"><div><h3 className="text-lg font-semibold text-white transition group-hover:text-accent-300">{project.title}</h3><p className="mt-1 text-sm text-white/45">{project.description}</p></div><span className="font-mono text-[10px] text-white/30">{project.year}</span></div></Link>;
+  const dir = path.join(process.cwd(), 'public', 'images', project.id);
+  const cover = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((file) => /\.(jpe?g|png|webp)$/i.test(file)).sort()[0]
+    : undefined;
+
+  return (
+    <Link
+      href={`/projects/${project.id}`}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d131d]/90 transition duration-300 hover:border-accent-400/45 hover:bg-[#101826]"
+    >
+      <div className="p-3 pb-0">
+        <div className={`relative aspect-[16/10] overflow-hidden rounded-xl bg-gradient-to-br ${gradients[index % gradients.length]}`}>
+          {cover && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={`/images/${project.id}/${cover}`}
+              alt={`${project.title} preview`}
+              width={1440}
+              height={900}
+              className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+            />
+          )}
+          {!cover && project.url && <LivePreview url={project.url} title={project.title} />}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+          <div className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-[#070b11]/85 px-3 py-1 font-mono text-[11px] text-white/90 backdrop-blur-md">
+            {project.tags.join(' · ')}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-xl font-bold tracking-tight text-white transition group-hover:text-accent-300">
+            {project.title}
+          </h3>
+          <span className="font-mono text-xs text-white/65">
+            {project.category} · {project.year}
+          </span>
+        </div>
+        <p className="mt-3 text-sm leading-6 text-white/75">{project.description}</p>
+      </div>
+    </Link>
+  );
 }
